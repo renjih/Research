@@ -1,0 +1,203 @@
+# 逆向 vibe coding
+
+这个方向关注：不靠抄源码，而是通过试用、对照和检查，把软件或游戏里真正重要的行为弄清楚，并在改版、重写或长期维护时尽量保住这些行为。
+
+同一篇论文只收录一次。周报里出现过的论文放在「周报论文」；2026-12-27 专题检索新增的论文按子主题分组。各节内按时间从新到旧排列。
+
+## 周报论文
+
+### [3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements](https://arxiv.org/abs/2612.41291)
+
+来源：周报第 2 期；专题检索（2026-12-28）也收录，并归入「版本间有价值的行为差异」「重写与迁移中保留体验」。
+
+评测用了 65 个网页 3D 游戏、529 轮需求变更，并按需求历史决定每个构建该测什么。53 个通过最后一轮测试的版本里，有 25 个悄悄丢掉了早先仍有效的需求。
+
+### [Spec Decay in OpenSpec: An Empirical Study of Spec-Code Contradictions](https://arxiv.org/abs/2612.40537)
+
+来源：周报第 2 期；专题检索（2026-12-28）也收录，并归入「好体验转成行为契约」「长期维护成本与返工」。
+
+在 257 个规格驱动仓库中，规格后来与测试相矛盾的比例是 10.1%，与代码相矛盾的比例是 7.7%。这些矛盾由三个 AI 判定，人工抽查约一半到六成属实。
+
+### [WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?](https://arxiv.org/abs/2612.39766)
+
+日期：2026 年 12 月 23 日。来源：周报第 1 期。
+
+问题是：AI 能不能像人逛网站一样，只通过浏览器操作一个网站、不看源码，再照着做出一个外观和功能都一样的离线复制品？研究者准备了 70 个完整网站，每个任务给 AI 16 小时。结果 8 个前沿模型的总通过率只有 7.3% 到 26.1%；最好的模型能还原大部分单个页面，但多步交互流程只通过了 21.8%。
+
+### [Vibe-It: Tracking AI Code Contributions and Developer Decisions across Revisions](https://arxiv.org/abs/2612.39567)
+
+来源：周报第 2 期；专题检索（2026-12-28）也收录，并归入「未记录的设计灵感」。
+
+这是一个 VS Code 插件，记录提交之间 AI 的修改和开发者的决定；代码一改，相关评审会自动标为过期。文中没有效果实验。
+
+### [ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?](https://arxiv.org/abs/2612.33947)
+
+日期：2026 年 12 月 21 日。来源：周报第 1 期；专题检索（2026-12-28）也收录，并归入「重写与迁移中保留体验」。
+
+范围比只重建网站更大：37 个成熟应用，包括网页应用、桌面文档软件、媒体软件和命令行界面程序；AI 只能把原软件当黑盒去摸索，8 小时内从零写出一个独立实现，验收按完整使用场景进行。最好的成绩是 69.1 分（满分 100），11 个模型里有 7 个最好也低于 35 分。AI 尤其不擅长靠视觉操作的桌面软件，也经常判断错还剩多少时间、做完了没有；模型常漏掉复杂行为变体，差分验证能提升覆盖。
+
+### [Porting a Production CFD Code from Fortran to C++ Using a Self-Hosted LLM with Bitwise Validation](https://arxiv.org/abs/2612.30539)
+
+日期：2026 年 12 月 18 日。来源：周报第 1 期。
+
+一个真实案例：用自己部署的开源大模型加编程智能体，把约 11 万行 Fortran 写的流体力学程序移植成 C++；整个过程接近 vibe coding，人只下指令，不写、不改、也不审代码。花了 18 个工作日，最后新旧版本的数值输出逐位一致。作者也提醒，自建模型跑得不够稳定，而且「结果一致」是否可靠，取决于拿什么测试条件去比。
+
+### [Building Better WebAssembly Decompilers with Large Language Models](https://arxiv.org/abs/2612.26703)
+
+日期：2026 年 12 月 16 日。来源：周报第 1 期。
+
+反编译是把机器能执行的代码翻译回人能读的代码；WebAssembly 是浏览器和很多平台上运行的一种中间代码，它的反编译工具一直比较落后。研究者先让编程 AI 帮忙改进开源工具 Ghidra 的插件，把能通过测试的样本从 13.8% 提到 88.1%；之后再让大模型去润色结果，如果没有「哪里错了」的反馈，正确率反而会下降，有测试反馈时能到 97.1%。结论是：AI 最有价值的是帮你造好工具，而不是每次都直接替你翻译。
+
+## 专题检索
+
+以下 23 篇来自 2026-12-27 专题检索，按子主题分组。
+
+### 版本间有价值的行为差异
+
+#### [DiffTestGen: Change-Directed LLM-Based Testing for Exposing Behavioral Differences](https://arxiv.org/abs/2607.16024)
+
+来源：专题检索（2026-12-27）。
+
+这是一种变更导向的大模型差分测试方法，用联合覆盖率把版本之间的行为差异暴露出来。
+
+#### [SAGE: Semantic-Aware Gray-Box Game Regression Testing with Large Language Models](https://arxiv.org/abs/2512.00560)
+
+来源：专题检索（2026-12-27）。
+
+这是面向游戏的灰盒回归测试方法，结合大模型，按覆盖率与稀有度筛选用例，并按更新日志给用例排优先级。
+
+#### [On Automating Video Game Regression Testing by Planning and Learning](https://arxiv.org/abs/2402.12393)
+
+来源：专题检索（2026-12-27）。同时涉及「好体验转成行为契约」。
+
+从游戏日志增量学习 PDDL 玩法模型，再用这个模型做回归测试。
+
+### 未记录的设计灵感
+
+#### [Reflection at Design Actualization (RDA): A Tool and Process For Research Through Game Design](https://arxiv.org/abs/2602.12887)
+
+来源：专题检索（2026-12-27）。
+
+在试玩当下自动录屏，并收集细粒度的隐性设计反思，方便事后回看当时为什么这样改。
+
+#### [Building Software by Rolling the Dice: A Qualitative Study of Vibe Coding](https://arxiv.org/abs/2512.22418)
+
+会议：ESEC/FSE 2026 录用。来源：专题检索（2026-12-27）。同时涉及「长期维护成本与返工」。
+
+这是一项对 Vibe Coding 的实证研究，分析其中的随机性，以及像掷骰子一样反复试、反复改的迭代方式。
+
+#### [Using provenance and replay for qualitative analysis of gameplay sessions](https://www.sciencedirect.com/science/article/abs/pii/S1875952124001460)
+
+来源：专题检索（2026-12-27）。
+
+Prov-Replay / PinGU Replay 把回放和事件因果溯源图放在一起，用来同步复盘试玩中出现的意外体验。
+
+### 对照试玩形成设计意图
+
+#### [Playfulness as Feedback for Agentic Game Development (Play2Evolve)](https://arxiv.org/abs/2611.33457)
+
+来源：专题检索（2026-12-27）。
+
+用好玩度作为反馈，驱动游戏原型递归演化。首次得分 50.81，演化后为 60.05。
+
+#### [PREFER: From Player Experience to Personalized Game Refinement](https://arxiv.org/abs/2610.19213)
+
+来源：专题检索（2026-12-27）。
+
+把多维玩家体验拆开，用来指导游戏规则修改。平均偏好评分提升 9.2%。
+
+#### [Boosting Mixed-Initiative Co-Creativity in Game Design: A Tutorial](https://arxiv.org/abs/2401.05999)
+
+来源：专题检索（2026-12-27）。
+
+这是一份教程，讲游戏里人和工具一起创作时，交互该怎么设计。
+
+#### [Preference-Learning Emitters for Mixed-Initiative Quality-Diversity Algorithms](https://arxiv.org/abs/2210.13839)
+
+来源：专题检索（2026-12-27）。
+
+从设计师历次挑选的候选方案里学习隐性偏好，再用这些偏好引导后续探索。
+
+#### [Automatic Playtesting for Game Parameter Tuning via Active Learning](https://arxiv.org/abs/1908.01417)
+
+来源：专题检索（2026-12-27）。
+
+用主动学习减少玩法参数调优所需的试玩次数。
+
+### 好体验转成行为契约
+
+#### [Multi-Agent Specification-based Metamorphic Testing of FMU-Based Simulations](https://arxiv.org/abs/2605.25101)
+
+会议：IEEE COMPSAC MET 2026。来源：专题检索（2026-12-27）。
+
+当仿真没有唯一标准答案时，用蜕变关系来验证结果是否合理。
+
+#### [PX-MBT: A framework for model-based player experience testing](https://www.sciencedirect.com/science/article/pii/S0167642324000315)
+
+来源：专题检索（2026-12-27）。同时涉及「重写与迁移中保留体验」。
+
+把玩家情绪如何随过程变化，写成可以自动验证的体验断言。
+
+#### [Adversarial Specification Mining (DICE)](https://arxiv.org/abs/2103.15350)
+
+期刊：ACM TOSEM 2021。来源：专题检索（2026-12-27）。
+
+用对抗反例测试淘汰站不住的伪规格，并补全很少出现的运行轨迹。
+
+#### [The Daikon system for dynamic detection of likely invariants](https://www.sciencedirect.com/science/article/pii/S016764230700161X)
+
+来源：专题检索（2026-12-27）。
+
+从程序运行轨迹里动态找出很可能成立的不变量，可作为行为契约的初稿。
+
+### 重写与迁移中保留体验
+
+#### [LLM-Assisted Software Migration: from Module-Level Transformation to Repository-Level Integration](https://arxiv.org/abs/2611.29942)
+
+来源：专题检索（2026-12-27）。
+
+综述 96 份文献，区分模块级改造和整仓集成，也区分「单元测试通过」和「运行时行为等价」。
+
+#### [Certifying Repeatable Entry-Replay Witnesses for COBOL-to-Java Migration](https://arxiv.org/abs/2610.27272)
+
+来源：专题检索（2026-12-27）。
+
+用端到端回放做迁移门禁，并做了注错实验：抓出 47.6% 的缺陷，但漏掉了舍入精度方面的缺陷。
+
+#### [Agentic Method for Deterministic Validation of Legacy Code Migration (Locksmith Loop)](https://arxiv.org/abs/2607.28271)
+
+来源：专题检索（2026-12-27）。
+
+在双环境里把旧版当作确定性裁判，再让智能体搜索那些平时走不到、被锁死的分支。
+
+#### [On Determinism of Game Engines used for Simulation-based Autonomous Vehicle Verification](https://arxiv.org/abs/2104.06262)
+
+来源：专题检索（2026-12-27）。
+
+剖析用于仿真验证的游戏引擎为什么会跑出不确定结果，并提出可接受方差域方法。
+
+### 长期维护成本与返工
+
+#### [Untangling the Spaghetti Code in Game Development: A Review of Challenges and Academic Solutions](https://arxiv.org/abs/2609.30349)
+
+来源：专题检索（2026-12-27）。
+
+综述 34 篇游戏代码质量研究，指出测试率偏低，以及工具难以被实际采用。
+
+#### [Vibe Coding in Practice: Flow, Technical Debt, and Guidelines for Sustainable Use](https://arxiv.org/abs/2512.11922)
+
+来源：专题检索（2026-12-27）。
+
+提出 Vibe Coding 里「进入心流」和「欠下技术债」之间的权衡，并指出缺少设计理由是核心诱因。
+
+#### [Living With Technical Debt—A Perspective From the Video Game Industry](https://www.computer.org/csdl/magazine/so/2021/06/09508260/1vQzjWdCQLK)
+
+期刊：IEEE Software 2021。来源：专题检索（2026-12-27）。
+
+对游戏业的实证调研：大家普遍意识到技术债，但很少系统地去还。
+
+#### [Are the Old Days Gone? A Survey on Actual Software Engineering Processes in Video Game Industry](https://arxiv.org/abs/2009.02448)
+
+来源：专题检索（2026-12-27）。
+
+基于 20 份游戏开发事后复盘，整理实际开发流程与返工的分析方法。
