@@ -8,10 +8,10 @@
 
 | 方向 | 文件 | 论文数 |
 | --- | --- | ---: |
-| 逆向 vibe coding | [papers/逆向-vibe-coding.md](papers/逆向-vibe-coding.md) | 33 |
+| 逆向 vibe coding | [papers/逆向-vibe-coding.md](papers/逆向-vibe-coding.md) | 41 |
 | 物理引擎 | [papers/物理引擎.md](papers/物理引擎.md) | 6 |
 | AI 社会学 | [papers/AI社会学.md](papers/AI社会学.md) | 5 |
 | AI 管理 | [papers/AI管理.md](papers/AI管理.md) | 5 |
 | Harness engineering | [papers/harness-engineering.md](papers/harness-engineering.md) | 6 |
 
-合计 55 篇。
+合计 63 篇。

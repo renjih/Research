@@ -50,7 +50,7 @@
 
 ## 专题检索
 
-以下 26 篇来自 2026-12-27 和 2026-12-29 的专题检索，按子主题分组。
+以下 34 篇来自 2026-12-27 和 2026-12-29 的专题检索，按子主题分组。
 
 ### 版本间有价值的行为差异
 
@@ -193,6 +193,58 @@ Prov-Replay / PinGU Replay 把回放和事件因果溯源图放在一起，用�
 来源：专题检索（2026-12-27）。
 
 剖析用于仿真验证的游戏引擎为什么会跑出不确定结果，并提出可接受方差域方法。
+
+### 独立盲审与迭代纠偏
+
+以下 8 篇来自 2026-12-29 补充检索。自我修订、独立评审与外部验证分别回答不同问题。多轮评审研究也不一定隐藏作者或前轮结论。
+
+#### [When Does Feedback Help? Evaluating Feedback for Iterative Refinement in Coding Agents](https://arxiv.org/abs/2612.02313)
+
+来源：arXiv 预印本，2026 年 12 月。
+
+研究比较六类反馈。难题上，模型自行生成的失败测试在迭代反馈中表现最好，但相同推理预算下，并行提出多个候选再择优的效果更好。评估多轮返工时，应给对照组同样的预算。
+
+#### [AI Code Review Requires Revision-Aware Evidence of Concern Resolution](https://arxiv.org/abs/2611.23275)
+
+来源：arXiv 预印本，2026 年，立场论文与合成实验。
+
+一条评论被关闭，或者被评论的代码行发生变化，都无法证明缺陷已修复。作者在合成的版本历史里跟踪 441 个问题，保存验证依据，并在相关依赖变化时重查。对真实团队的成本和复发率仍需另外验证。
+
+#### [From Static to Dynamic: Benchmarking Real-World Code Review with MCR-Bench](https://arxiv.org/abs/2608.27442)
+
+来源：arXiv 预印本，2026 年 8 月。
+
+研究整理了五种编程语言、2,269 个真实多轮审查任务，逐轮标出缺陷状态。轮次增加后，模型更难判断旧问题是否还在、何时被修好。评价多轮审查时应逐个跟踪缺陷，不能只看最后一轮有没有意见。
+
+#### [Self- and Other-Labels Induce Bidirectional Bias in LLM Judges](https://arxiv.org/abs/2608.18091)
+
+来源：arXiv 预印本，2026 年。
+
+十个模型评价叙事约束选择。控制质量后，仅仅把同一结果标为自己或别人所作，就能让评分向相反方向移动。这为隐藏作者标签提供了动机，但没有测量真实代码审查中的漏报率。
+
+#### [SWE-Review: Closing the Loop on Issue Resolution with Agentic Code Review](https://arxiv.org/abs/2607.06065)
+
+来源：arXiv 预印本，2026 年 7 月。
+
+审查智能体阅读任务和候选改动，主动检查仓库，给出接受或退回的理由，再把可操作的意见交回修改方。论文分别考察评审判断是否正确，以及修改后能否真正解决原问题。这里验证了审查与修改的配合，没有单独证明隐藏前轮意见的收益。
+
+#### [Is Three the Magic Number? An Empirical Evaluation of LLM-Based Repair Loops](https://arxiv.org/abs/2607.05197)
+
+来源：arXiv 预印本，2026 年 7 月。
+
+在论文测试的代码生成、测试生成和代码翻译工作中，前三到四次修复贡献了大部分收益，随后相对有限。作者强调反馈和流程的影响。换模型、换任务时应重新计量每轮新增修复、耗时和费用。
+
+#### [Self-Refine: Iterative Refinement with Self-Feedback](https://arxiv.org/abs/2303.17651)
+
+来源：NeurIPS 2023。
+
+同一个模型先给出答案，再给自己反馈并修订。适合用作独立审查实验的同模型自改对照，帮助判断换评审、隔离上下文是否值得额外成本。
+
+#### [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366)
+
+来源：2023 年，链接为 arXiv 版本。
+
+智能体把任务反馈转成文字经验，供下次尝试参考。应用到多人审查时，可分别考察修改方保留已证实的失败经验、评审方先独立判断再接触历史这两项设计。
 
 ### 长期维护成本与返工
 
